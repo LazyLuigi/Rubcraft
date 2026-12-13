@@ -9,7 +9,7 @@ body{margin:0;overflow:hidden;background:#1f4257;color:#fff4d8;font-family:syste
 @keyframes load{from{transform:scaleX(.22);opacity:.4}}
 [hidden]{display:none!important}
 button{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;user-select:none}
-#help,#status,#touch button,#stick{border:1px solid #fff4bf80;background:#18252587;border-radius:8px;backdrop-filter:blur(8px);box-shadow:0 2px 6px #19160530}
+#help,#status{border:1px solid #fff4bf80;background:#18252587;border-radius:8px;backdrop-filter:blur(8px);box-shadow:0 2px 6px #19160530}
 #help{width:37px;height:37px;position:fixed;top:max(env(safe-area-inset-top),17px);right:18px;padding:6px;opacity:0;transition:opacity .32s;z-index:6}
 #help.peek,#help:focus-visible,#help:hover,.has-touch #help{opacity:.9}
 #help.playing{opacity:0;pointer-events:none}
@@ -58,13 +58,6 @@ dt{color:#e4e6d9}dd{margin:0;text-align:right;font-size:12px;font-weight:600;col
 .has-touch dl,.has-touch:not(.in-flight) #lower{display:none}
 .has-touch #touch,.has-touch .mobile-guide{display:block}
 .mobile-guide{color:#ffeacb;font-size:14px;line-height:1.55}
-#stick,#actions{position:fixed;bottom:calc(max(env(safe-area-inset-bottom),17px) + clamp(63px,11vh,106px));touch-action:none;user-select:none}
-#stick{width:112px;height:112px;border-radius:50%;left:5vw;display:grid;place-items:center;background:#11233133}
-#stick span{display:block;width:45px;height:45px;border:1px solid #ffe7b0aa;background:#fff2c933;border-radius:50%}
-#actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;right:5vw}
-#actions button{font:26px/1 ui-monospace,monospace;width:49px;height:49px;touch-action:none}
-#jump{grid-column:2}
-#lower{grid-row:1;grid-column:1}
 @media(max-width:405px){.panel{padding:21px 17px}.settings{font-size:11px}dl,dd{font-size:11px}}
 @media(max-height:810px){
   .panel{padding-block:17px}
@@ -74,4 +67,4 @@ dt{color:#e4e6d9}dd{margin:0;text-align:right;font-size:12px;font-weight:600;col
   dl{row-gap:7px;padding-top:12px}
 }
 /* Leave room for the editor link injected by POC on hosted pages. */
-body:has(>a[href$="/edit"]) #help{right:5.8rem}
+body:not(.has-touch):has(>a[href$="/edit"]) #help{right:5.8rem}

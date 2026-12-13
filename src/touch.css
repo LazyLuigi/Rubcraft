@@ -1,0 +1,225 @@
+.has-touch {
+  --edge-left: max(3vw, env(safe-area-inset-left));
+  --edge-right: max(3vw, env(safe-area-inset-right));
+  --edge-top: max(12px, min(2vw, 24px), env(safe-area-inset-top));
+  --button: clamp(44px, 5.2vw, 56px);
+  --gap: clamp(4px, .9vw, 10px);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#touch {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+#touch button, #move {
+  pointer-events: auto;
+  touch-action: none;
+}
+#touch button, .where {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #fff4d29c;
+  box-shadow: 0 2px 6px #10141c38, inset 0 1px 0 #ffffff17;
+  background: #1423279e;
+  color: #fffbef;
+  backdrop-filter: blur(7px);
+}
+#touch button {
+  position: static;
+  opacity: 1;
+  width: var(--button);
+  height: var(--button);
+  padding: 0;
+  border-radius: clamp(11px, 1.55vw, 16px);
+}
+#touch svg {
+  width: 54%;
+  height: auto;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#touch button:is([aria-pressed=true], .pressed, :active) {
+  background: #ffdf99;
+  color: #223548;
+  border-color: #fff1b1;
+}
+.touch-top {
+  position: absolute;
+  top: var(--edge-top);
+  left: var(--edge-left);
+  right: var(--edge-right);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+.touch-tools { display: flex; gap: var(--gap); margin-left: auto }
+.where {
+  gap: var(--gap);
+  padding: 6px clamp(7px, 1.6vw, 18px) 6px clamp(6px, 1vw, 12px);
+  border-radius: clamp(11px, 1.5vw, 16px);
+  font: 650 clamp(11px, 1.57vw, 16px)/1.22 system-ui, sans-serif;
+  text-wrap: balance;
+}
+.where img { width: clamp(17px, 2.9vw, 32px) }
+.has-touch #compass {
+  top: var(--edge-top);
+  left: var(--edge-left);
+  z-index: 4;
+}
+#compass:not([hidden]) ~ #touch .where { display: none }
+.has-touch #game #status {
+  top: auto;
+  bottom: 25%;
+  z-index: 4;
+  font-size: clamp(13px, 1.65vw, 17px);
+  border-radius: 30px;
+}
+#move {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+}
+#stick {
+  position: absolute;
+  left: max(40%, calc(env(safe-area-inset-left) + min(7.25vw, 77px)));
+  top: 70%;
+  transform: translate(-50%, -50%);
+  width: clamp(96px, 14.5vw, 154px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: #10232b41;
+  backdrop-filter: blur(1px);
+  border: 2px solid #fff9d796;
+  border-radius: 50%;
+}
+#stick span {
+  position: absolute;
+  inset: 27.5%;
+  border: 2px solid #fffcda;
+  border-radius: 50%;
+  background: #fffae07d;
+  box-shadow: inset 0 0 5px #fff3, 0 4px 8px #0003;
+}
+#stick::before, #stick::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 46%;
+  border: solid #fff4d6c9;
+  border-width: 2px 0 0 2px;
+  width: 7%;
+  height: 7%;
+  transform: rotate(45deg);
+}
+#stick::after { transform: rotate(225deg); top: 82% }
+#stick.sprint { border-color: #ffdf8b; box-shadow: 0 0 18px #ffd47199 }
+
+#actions {
+  --action-gap: clamp(7px, 1.25vw, 16px);
+  position: absolute;
+  right: max(3.9vw, var(--edge-right));
+  bottom: max(4vw, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: end;
+  gap: var(--action-gap);
+}
+#actions .stack { display: grid; justify-items: center; gap: var(--action-gap) }
+#actions button {
+  border-radius: 50%;
+  width: clamp(44px, 5.8vw, 66px);
+  height: auto;
+  aspect-ratio: 1;
+}
+#actions #jump {
+  width: clamp(58px, 8vw, 88px);
+  background: #152727ab;
+  border: 2px solid #ffebac;
+  box-shadow: 0 3px 6px #121f2b50, inset 0 0 0 3px #fbd48b3b;
+}
+#actions #jump.pressed { background: #ffe5a0 }
+.flip #move { left: auto; right: 0 }
+.flip #stick { left: min(60%, calc(100% - env(safe-area-inset-right) - min(7.25vw, 77px))) }
+.flip #actions { right: auto; left: max(3.9vw, var(--edge-left)); flex-direction: row-reverse }
+.has-touch .rub-hud { --rub-slot: clamp(40px, 6.6vw, 65px) }
+.has-touch .rub-hud-reticle { width: clamp(16px, 2.2vw, 20px) }
+.has-touch .rub-hud-bar { bottom: max(1.7vw, env(safe-area-inset-bottom)) }
+.has-touch .rub-hud-slot { touch-action: none }
+.has-touch .rub-hud-slot::after,
+.exploring .rub-hud-bar, .exploring #actions .build-tools,
+.in-flight #jumpIcon, .has-touch:not(.in-flight) #upIcon { display: none }
+
+/* Stack actions above the inventory on narrow displays. */
+@media (max-aspect-ratio: 6/5), (max-width: 559px) {
+  .has-touch {
+    --slot-size: min(13vw, 65px, 14vh);
+    --bar-edge: max(3vw, env(safe-area-inset-bottom));
+    --bar-space: calc(var(--slot-size) + var(--bar-edge));
+  }
+  #actions { bottom: max(22%, calc(var(--bar-space) + 7px)) }
+  #stick { top: min(70%, calc(100% - var(--bar-space) - 55px)) }
+  .has-touch .rub-hud { --rub-slot: var(--slot-size) }
+  .has-touch .rub-hud-bar { bottom: var(--bar-edge) }
+  .has-touch #game #status { bottom: 57% }
+}
+@media (max-width: 610px) {
+  .has-touch #compass { top: calc(var(--edge-top) + var(--button) + 8px) }
+  #compass:not([hidden]) ~ #touch .where { display: flex }
+}
+@media (max-width: 385px) {
+  .where { padding-inline: 5px; font-size: 10px }
+  .where img { display: none }
+}
+@media (max-width: 350px) {
+  .where { width: 44px; height: 44px }
+  .where img { display: block; width: 25px }
+  #touch-region { display: none }
+}
+
+/* Put the guide beside the controls on short landscape screens. */
+.has-touch .panel button { min-height: 44px }
+@media (max-height: 620px) and (orientation: portrait) {
+  .has-touch .mobile-guide { font-size: 12px; line-height: 1.4 }
+  .has-touch .panel h1 { font-size: 20px }
+  .has-touch .panel > img { width: 28px; height: auto }
+}
+@media (min-width: 550px) and (max-height: 570px) and (orientation: landscape) {
+  .has-touch #pause:not(.color-preview) {
+    padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .has-touch .panel {
+    display: grid;
+    width: min(736px, 100%);
+    padding: clamp(14px, 2.4vw, 22px);
+    grid-template-columns: minmax(0, 1fr) minmax(278px, 1.25fr);
+    column-gap: clamp(12px, 3vw, 28px);
+    align-items: center;
+  }
+  .has-touch .panel > img { justify-self: center; width: 30px; height: auto }
+  .has-touch .panel h1 { font-size: clamp(18px, 3vw, 24px) }
+  .has-touch .panel p { margin: 0 0 10px; font-size: 9px }
+  .has-touch .settings { grid-area: 1 / 2 / 6 / 3; margin: 0 }
+  .has-touch .mobile-guide { margin-top: 10px; font-size: clamp(11px, 1.6vw, 13px); line-height: 1.4 }
+}
+@media (min-width: 550px) and (max-width: 700px) and (max-height: 570px) {
+  .has-touch .settings { font-size: 11px }
+  .has-touch .settings button { padding: 6px 3px }
+  .has-touch #music-title { font-size: 13px }
+}
+
+/* The hosted preview inserts a fixed Edit link outside the game. */
+@media (min-width: 680px) {
+  body.has-touch:has(> a[href$="/edit"]) .touch-top { right: max(5.8rem, var(--edge-right)) }
+}
+@media (max-width: 679px) {
+  body.has-touch:has(> a[href$="/edit"]) { --edge-top: max(3.75rem, env(safe-area-inset-top)) }
+}

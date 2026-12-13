@@ -3,6 +3,7 @@ import {S, MAX, center, top, cell, level} from './terrain.js'
 import {createHUD} from './hud.js'
 import {createAudio} from './audio.js'
 import {journal} from './journal.js'
+import {touchControls} from './touch.js'
 
 const EYE=1.65, RADIUS=.225, FLIGHT_CEILING=105
 const clamp=T.MathUtils.clamp
@@ -34,11 +35,11 @@ function navigation(world,p,camera,toast) {
   const compass=byId('compass'), guide=byId('guide')
   const rose=byId('rose'), letters=rose.querySelectorAll('text')
   const bearing=byId('mill-bearing'), distance=byId('mill-distance')
-  const region=byId('region'), coords=byId('coordinates')
+  const region=byId('region'), touchRegion=byId('touch-region'), coords=byId('coordinates')
   let enabled=false, zone='', candidate='', entered=0, nextSample=0, lastYaw
   function reset() {
     zone=candidate=world.biome(p.x,p.z)
-    region.textContent=zone
+    region.textContent=touchRegion.textContent=zone
     nextSample=0
   }
   function toggle() {
@@ -59,7 +60,7 @@ function navigation(world,p,camera,toast) {
       if(name!==candidate) {candidate=name;entered=time}
       if(name!==zone && time-entered>.28) {
         zone=name
-        region.textContent=name
+        region.textContent=touchRegion.textContent=name
         if(visible && !enabled && byId('status').hidden) toast(name,true)
       }
       if(show) {
@@ -133,7 +134,7 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
   const status=document.getElementById('status')
   const touch=document.getElementById('touch')
   const hud=createHUD(select)
-  const input=new Set(), joystick=new T.Vector2()
+  const input=new Set()
   const p=new T.Vector3(), dir=new T.Vector3(), velocity=new T.Vector3()
   const marker=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(S+.012,S+.012,S+.012)),
     new T.LineBasicMaterial({color:0xfff7ce,transparent:true,opacity:.81}))
@@ -169,8 +170,8 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
     camera.lookAt(view.site.x,view.target,view.site.z)
     velocity.set(0,0,0)
     stepOffset=0
-    flying=true
-    fastFlight=swimming=grounded=leavingWater=false
+    setFlight(true)
+    swimming=grounded=leavingWater=false
     hit=null
     nav.reset()
     sun.shadow.needsUpdate=true
@@ -204,8 +205,7 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
     camera.position.set(p.x,p.y+EYE,p.z)
     camera.rotation.set(-.105,0,0,'YXZ')
     stepOffset=0
-    flying=false
-    fastFlight=false
+    setFlight(false)
     leavingWater=false
     status.hidden=true
     nav.reset()
@@ -214,18 +214,23 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
   function walkingReset(){
     input.clear()
     held=pointer=null
-    joystick.set(0,0)
+    mobile?.reset()
     walk=0
   }
   function setFlight(enabled,fast=false){
     flying=enabled
     fastFlight=fast
     velocity.y=0
+    document.body.classList.toggle('in-flight',enabled)
+    mobile?.setFlight(enabled)
+  }
+  function changeFlight(enabled,fast=false){
+    setFlight(enabled,fast)
     const mode=fast?'Fast Flight':'Free Flight'
     toast(flying?mode+(touchMode?' · ↑   ↓':' · Space ↑   Ctrl ↓'):'Walking')
   }
-  const toggleFly=()=>setFlight(!flying)
-  const toggleSpeed=()=>setFlight(true,!fastFlight)
+  const toggleFly=()=>changeFlight(!flying)
+  const toggleSpeed=()=>changeFlight(true,!fastFlight)
   function pause(){
     active=false
     walkingReset()
@@ -256,6 +261,7 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
     }
   }
   function toggleUI(){
+    if(touchMode) walkingReset()
     showUI=!showUI
     hand.scene.visible=showUI
     hud.show(showUI)
@@ -312,6 +318,7 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
   canvas.addEventListener('pointerdown',e=>{
     if(!menus.hidden) return
     if(e.pointerType==='touch'||!locked) {
+      if(pointer && e.pointerType==='touch') return
       const wasActive=active
       if(!active) resume()
       pointer={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,wasActive,button:e.button,t:now}
@@ -338,12 +345,21 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
   })
   document.addEventListener('pointerup',e=>{
     if(pointer?.id===e.pointerId) {
-      if(pointer.wasActive && !pointer.moved && !locked && now-pointer.t<.35) act(pointer.button)
+      if(!pointer.moved && !locked && now-pointer.t<.35) {
+        if(touchMode && !showUI) toggleUI()
+        else if(pointer.wasActive && (e.pointerType!=='touch'||controls.build)) act(pointer.button)
+      }
       pointer=null
     }
-    held=null
+    if(e.pointerType!=='touch') held=null
   })
-  document.addEventListener('pointercancel',walkingReset)
+  canvas.addEventListener('lostpointercapture',e=>{
+    if(pointer?.id===e.pointerId) pointer=null
+  })
+  document.addEventListener('pointercancel',e=>{
+    if(e.pointerType!=='touch') walkingReset()
+    else if(pointer?.id===e.pointerId) pointer=null
+  })
   canvas.addEventListener('wheel',e=>{
     e.preventDefault()
     if(menus.hidden) select(selected+Math.sign(e.deltaY))
@@ -390,25 +406,8 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
   })
   document.addEventListener('keyup',e=>input.delete(e.code))
 
-  const stick=byId('stick')
-  function drag(e){
-    const r=stick.getBoundingClientRect()
-    joystick.set((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1).clampLength(0,1)
-    stick.firstElementChild.style.transform='translate('+joystick.x*33+'px,'+joystick.y*33+'px)'
-  }
-  stick.onpointerdown=e=>{sound.start();stick.setPointerCapture(e.pointerId);drag(e)}
-  stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId)) drag(e)}
-  stick.onlostpointercapture=()=>{joystick.set(0,0);stick.firstElementChild.style.transform='none'}
-  for(const b of touch.querySelectorAll('button')){
-    b.onpointerdown=e=>{
-      sound.start()
-      b.setPointerCapture(e.pointerId)
-      if(b.id==='jump') {jump();input.add('Space')}
-      else if(b.id==='lower') input.add('ControlLeft')
-      else {held=b.id==='mine'?0:2;act(held)}
-    }
-    b.onlostpointercapture=()=>{input.delete(b.id==='lower'?'ControlLeft':'Space');held=null}
-  }
+  const mobile=touchMode?touchControls({start:()=>sound.start(),jump,act,toggleFly,toggleUI,toast}):null
+  const controls=mobile?.state??{x:0,y:0,build:true}
 
   function intersects(x,y,z) {
     for(let i=cell(x-RADIUS);i<=cell(x+RADIUS);i++)
@@ -424,17 +423,18 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
   function move(dt) {
     const key=(...codes)=>Number(codes.some(c=>input.has(c)))
     look((key('ArrowRight')-key('ArrowLeft'))*dt*1.72,(key('ArrowDown')-key('ArrowUp'))*dt*1.45)
-    const forward=key('KeyW','KeyZ')-key('KeyS')-joystick.y
-    const right=key('KeyD')-key('KeyA','KeyQ')+joystick.x
+    const forward=key('KeyW','KeyZ')-key('KeyS')-controls.y
+    const right=key('KeyD')-key('KeyA','KeyQ')+controls.x
     const yaw=camera.rotation.y
     if(velocity.y<=0||flying) leavingWater=false
     swimming=p.y<-.12&&!flying&&!leavingWater
-    const speed=(fastFlight?23:flying?7.2:swimming?2.9:4.7)*(key('ShiftLeft','ShiftRight')?1.67:1)
+    const sprint=controls.sprint||key('ShiftLeft','ShiftRight')
+    const speed=(fastFlight?23:flying?7.2:swimming?2.9:4.7)*(sprint?1.67:1)
     const scalar=speed/Math.max(1,Math.hypot(forward,right))
     const friction=1-Math.exp(-dt*15)
     velocity.x+=((right*Math.cos(yaw)-forward*Math.sin(yaw))*scalar-velocity.x)*friction
     velocity.z+=((-right*Math.sin(yaw)-forward*Math.cos(yaw))*scalar-velocity.z)*friction
-    if(flying) velocity.y=(key('Space')-key('ControlLeft','ControlRight','KeyC'))*speed
+    if(flying) velocity.y=((controls.up||key('Space'))-(controls.down||key('ControlLeft','ControlRight','KeyC')))*speed
     else if(swimming) velocity.y=clamp(velocity.y+((-.93-p.y)*38-velocity.y*6)*dt,-3.3,5)
     else velocity.y=Math.max(-20,velocity.y-21*dt)
     for(const axis of ['x','z']) {
@@ -485,8 +485,8 @@ export function createPlayer({camera,scene,canvas,hand,animals,world,sun,backend
     marker.visible=!!hit&&showUI
     if(hit) marker.position.set(center(hit.at[0]),top(hit.at[1])-S*.5,center(hit.at[2]))
     hud.target(!!hit)
-    if((held===0 || held===2) && time-lastAction>.245) act(held)
-    document.body.classList.toggle('in-flight',flying)
+    const action=controls.action??held
+    if((action===0 || action===2) && time-lastAction>.245) act(action)
     hand.update(time,walk)
     sound.update(time,camera.position,walk>.28||(swimming&&Math.hypot(velocity.x,velocity.z)>.4),swimming)
   }

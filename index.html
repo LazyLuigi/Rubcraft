@@ -35,12 +35,25 @@
       </aside>
       <div id="status" role="status" hidden></div>
       <div id="touch">
-        <div id="stick" aria-label="Move"><span></span></div>
+        <div id="move" aria-label="Move"><div id="stick"><span></span></div></div>
+        <div class="touch-top">
+          <div class="where"><img src="/blossom.svg" alt=""><span id="touch-region"></span></div>
+          <div class="touch-tools">
+            <button id="blocks" aria-pressed="true" aria-label="Build" title="Build"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5m-10 5v10"/></svg></button>
+            <button id="flight" aria-pressed="false" aria-label="Fly" title="Fly"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 19-10-6-10 6zM12 2v13"/></svg></button>
+            <button id="hand" aria-pressed="false" aria-label="Swap sides" title="Swap sides"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18l-5-5m5 13H3l5 5"/></svg></button>
+            <button id="photo" aria-label="Hide controls" title="Hide controls"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+          </div>
+        </div>
         <div id="actions">
-          <button id="jump" aria-label="Jump or fly up">↑</button>
-          <button id="lower" aria-label="Fly down">↓</button>
-          <button id="mine" aria-label="Break a block">−</button>
-          <button id="place" aria-label="Place a block">+</button>
+          <div class="stack build-tools">
+            <button id="place" aria-label="Place"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8l7-4 7 4v8l-7 4-7-4zM3 8l7 4 7-4m-7 4v8m9-18v6m-3-3h6"/></svg></button>
+            <button id="mine" aria-label="Break"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h8l6 6v8l-3-6-6-6zM12 10l-10 10 2 2 10-10m1-5 3-3"/></svg></button>
+          </div>
+          <div class="stack">
+            <button id="jump" aria-label="Jump" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24" id="jumpIcon"><path d="m5 11 7-7 7 7M12 4v13M5 21h14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" id="upIcon"><path d="m5 12 7-7 7 7M5 19l7-7 7 7"/></svg></button>
+            <button id="lower" aria-label="Descend"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 7 7 7-7M5 12l7 7 7-7"/></svg></button>
+          </div>
         </div>
       </div>
       <section id="pause" aria-label="Pause" hidden>
@@ -88,7 +101,9 @@
             <dt>Hide interface</dt><dd>H</dd>
             <dt>Pause and Controls</dt><dd>P · Esc</dd>
           </dl>
-          <div class="mobile-guide">Move with the joystick and swipe to look around. Tap + to place a block or − to break one.</div>
+          <div class="mobile-guide">Drag to move, push farther to sprint. Swipe on the other side to look.
+            Tap the cube to build, the arrow to fly or the twin arrows to swap sides.
+            Tap the camera to hide controls and tap the view to return.</div>
         </div>
         <section id="color-settings" aria-labelledby="color-title" hidden>
           <header>

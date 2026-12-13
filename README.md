@@ -180,6 +180,16 @@ Click the scene to enable audio. For the highest visual fidelity, use a desktop 
 
 In **FPV mode**, use **Space** to play or pause, **1–8** to jump to a chapter, **← / →** to seek five seconds, **B** for motion blur, **F** for fullscreen and **Esc** to return to the game.
 
+### Touch controls
+
+[![Cherry Blossom Valley with the floating joystick, building tools and seven inventory slots](media/mobile.jpg)](https://lazyluigi.github.io/Rubcraft/)
+
+Drag on the left to move. Push past the ring to sprint. Swipe on the right to look around, or tap the **twin arrows** to swap sides.
+
+- **Cube** toggles the inventory and building tools. Choose a block, aim at a surface, then hold the plus cube to place blocks or the pickaxe to break them.
+- **Flight arrow** switches between walking and flying. The jump button becomes an ascent control and a second button lets you descend. You can build in flight.
+- **Camera** hides the controls and your hand. Swipe to frame a shot, then tap the view to bring everything back.
+
 ## Run locally
 
 Use Node.js 22 and npm. The dev server prints a local URL, normally `http://127.0.0.1:5173/`. Append `?fpv` for the guided tour or `?fpv&cruise=100` for the faster two-minute route.
@@ -193,7 +203,7 @@ npm run dev
 
 | Command | Result |
 |---|---|
-| `npm test` | Tests for terrain, wildlife, camera motion, weather, rendering and audio |
+| `npm test` | Tests for terrain, wildlife, camera motion, weather, rendering, touch controls and audio |
 | `npm run build` | A web build in `dist/` and two self-contained files, `Rubcraft.html` and `Rubcraft-FPV.html`, with music embedded |
 | `npm run preview` | Local preview of the production web build |
 | `node scripts/flight-profile.mjs` | Rebuilds the flight chart from the simulation |
@@ -204,6 +214,6 @@ The [Vite plugin](vite.config.js) skips unused simplification passes in Three.js
 
 Rubcraft by [LazyLuigi](https://github.com/LazyLuigi). The [Web Audio engine](src/audio.js) synthesises wind, birdsong, water and precipitation. The game crossfades between *Endless Green Valleys* and *Endless Green Valleys 2*. The film uses the second track with a separate mix of weather, distant thunder and wind timed to the drone’s acceleration.
 
-The screenshots come from the running WebGPU renderer with the interface hidden. The [Pages build](.github/workflows/pages.yml) retrieves the full film from [Releases](https://github.com/LazyLuigi/Rubcraft/releases/tag/film-v1) and checks its SHA-256 digest, keeping the MP4 out of Git history.
+The screenshots come from the running WebGPU renderer. The touch controls screenshot uses a mobile viewport in Chrome. The [Pages build](.github/workflows/pages.yml) retrieves the full film from [Releases](https://github.com/LazyLuigi/Rubcraft/releases/tag/film-v1) and checks its SHA-256 digest, keeping the MP4 out of Git history.
 
 See the [third-party notices](public/THIRD_PARTY_NOTICES.txt) for Three.js and meshoptimizer. No separate reuse licence is provided for Rubcraft, its music or the film.

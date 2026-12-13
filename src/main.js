@@ -16,6 +16,7 @@ import {wildlife} from './wildlife.js'
 import {createPlayer} from "./player.js"
 import {createHand} from './hand.js'
 import './style.css'
+import './touch.css'
 import './color-settings.css'
 import {director} from './director.js'
 import {flightAt} from './flight.js'
