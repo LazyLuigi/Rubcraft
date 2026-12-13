@@ -21,7 +21,14 @@ The route starts a few metres above the mill pond. The camera climbs above the c
 
 https://github.com/user-attachments/assets/38bf07e3-c890-4ce0-8b9d-065ea2da63f9
 
-*17-second preview.* [Watch all eight chapters](https://lazyluigi.github.io/Rubcraft/film/) or [download the full film in 720p60 with stereo sound](https://github.com/LazyLuigi/Rubcraft/releases/download/film-v1/Rubcraft-Flight-720p60.mp4).
+*17-second preview.* [Watch all eight chapters in 720p60](https://lazyluigi.github.io/Rubcraft/film/) or [download the full film with stereo sound](https://github.com/LazyLuigi/Rubcraft/releases/download/film-v1/Rubcraft-Flight-720p60.mp4).
+
+<details>
+<summary>Watch the complete flight on GitHub · 2:20 · 360p · 9.9 MB</summary>
+
+https://github.com/user-attachments/assets/82829902-be83-4ba4-a5ac-967fba8e4c2e
+
+</details>
 
 | [00:18 · Cloud Pagoda](https://lazyluigi.github.io/Rubcraft/film/?t=18.75) | [00:34 · Fogbound Lighthouse](https://lazyluigi.github.io/Rubcraft/film/?t=34.25) |
 |:---:|:---:|
@@ -59,7 +66,7 @@ Try building a roof in the marsh. A rolling [64 × 64 height texture](src/precip
 
 Press **J** to visit 40 landmarks or **B** to open the 50-species Wildlife Guide. Beyond the guided encounters, [small colonies](src/ecology.js) appear according to habitat. Look for bees among the blossoms, dragonflies over the marsh and scorpions in the dunes.
 
-| ![A red fox on the grass near the mill](media/fox.webp) | ![A bee hovering over the bank](media/bee.webp) |
+| ![A red fox in a meadow](media/fox.webp) | ![A bee hovering over the bank](media/bee.webp) |
 |:---:|:---:|
 | ![An ibex standing on a snowy slope](media/ibex.webp) | ![Swans near the waterfalls](media/swans.webp) |
 
