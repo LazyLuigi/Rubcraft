@@ -16,11 +16,14 @@ for(const url of music){
   js=js.replaceAll(url,()=> 'data:audio/mpeg;base64,'+track.toString('base64'))
 }
 const style = await load(css[1])
-const icon = Buffer.from(await load('blossom.svg')).toString('base64')
+for (const path of new Set(html.match(/\/[\w-]+\.(?:png|svg)(?=")/g))) {
+  const type = path.endsWith('.png') ? 'image/png' : 'image/svg+xml'
+  const data = await readFile(resolve('dist', path.slice(1)), 'base64')
+  html = html.replaceAll('"' + path + '"', '"data:' + type + ';base64,' + data + '"')
+}
 const notice = (await readFile('node_modules/three/LICENSE','utf8'))
   .replace('three.js authors','three.js authors\nmeshoptimizer · Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)')
-html = html.replaceAll('/blossom.svg','data:image/svg+xml;base64,'+icon)
-  .replace(css[0],()=>'<style>'+style+'</style>')
+html = html.replace(css[0],()=>'<style>'+style+'</style>')
   .replace(script[0],()=>'<script type="module">'+js.replaceAll('</script','<\\/script')+'</script>')
   .replace('</html>',()=>'<!-- Three.js\n'+notice+'-->\n</html>')
 await writeFile('Rubcraft.html',html)

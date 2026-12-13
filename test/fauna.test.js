@@ -93,7 +93,7 @@ test('The game, compass, travel journal and atlas use US English', () => {
   const home = region(0, 12, 1.9)
   assert.equal(home, 'Cherry Blossom Valley')
   assert.match(html, /<html\b[^>]*\blang=["']en-US["']/i)
-  assert.equal(html.match(/<title\b[^>]*>([^<]*)<\/title>/i)?.[1].trim(), 'Rubcraft · ' + home)
+  assert.ok(html.includes('<h1>' + home + '</h1>'))
   assert.match(html, /\bResume\b/i)
   assert.match(html, /\bTravel Journal\b/i)
   assert.match(html, /aria-label=["']Compass["']/i)

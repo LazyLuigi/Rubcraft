@@ -6,7 +6,7 @@ import { chapters } from '../src/flight.js'
 const site = 'dist/pages'
 const film = site + '/film'
 await mkdir(film, { recursive: true })
-for (const name of ['assets', 'music', 'blossom.svg', 'THIRD_PARTY_NOTICES.txt']) {
+for (const name of ['assets', 'music', 'blossom.svg', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'THIRD_PARTY_NOTICES.txt']) {
   await cp('dist/' + name, site + '/' + name, { recursive: true })
 }
 
@@ -17,8 +17,7 @@ const js = await readFile(site + '/' + script, 'utf8')
 if (!js.includes('/music/')) throw new Error('Cannot locate the soundtrack')
 await writeFile(site + '/' + script, js.replaceAll('/music/', './music/'))
 await writeFile(site + '/index.html', html
-  .replaceAll('"/assets/', '"./assets/')
-  .replaceAll('"/blossom.svg"', '"./blossom.svg"')
+  .replace(/(src|href)="\/(?!\/)/g, '$1="./')
   .replace('</head>', '<meta property="og:image" content="https://lazyluigi.github.io/Rubcraft/film/cover.jpg">\n  </head>'))
 
 const views = ['valley','pagoda','lighthouse','palace','aqueduct','ember-gate','portal','falls']

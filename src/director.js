@@ -12,7 +12,6 @@ export function director(canvas,camera){
   const deck=document.createElement('section')
   document.body.classList.add('theater')
   canvas.setAttribute('aria-label','Rubcraft FPV flight. Press Space to play or pause.')
-  document.title='Rubcraft · FPV Flight'
   deck.className='flight-deck'
   deck.innerHTML=`
     <div class="fly-info"><span>Rubcraft <i></i> FPV flight</span><strong></strong></div>
