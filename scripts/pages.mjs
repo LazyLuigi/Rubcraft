@@ -2,11 +2,13 @@
 // or the standalone, offline builds. Run after npm run build.
 import { readFile, writeFile, cp, mkdir } from 'node:fs/promises'
 import { chapters } from '../src/flight.js'
+import { buildWorker } from './pwa.mjs'
 
 const site = 'dist/pages'
 const film = site + '/film'
 await mkdir(film, { recursive: true })
-for (const name of ['assets', 'music', 'blossom.svg', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'THIRD_PARTY_NOTICES.txt']) {
+for (const name of ['assets', 'music', 'icons', 'manifest.webmanifest', 'blossom.svg',
+  'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'THIRD_PARTY_NOTICES.txt']) {
   await cp('dist/' + name, site + '/' + name, { recursive: true })
 }
 
@@ -19,6 +21,8 @@ await writeFile(site + '/' + script, js.replaceAll('/music/', './music/'))
 await writeFile(site + '/index.html', html
   .replace(/(src|href)="\/(?!\/)/g, '$1="./')
   .replace('</head>', '<meta property="og:image" content="https://lazyluigi.github.io/Rubcraft/film/cover.jpg">\n  </head>'))
+
+await buildWorker(site)
 
 const views = ['valley','pagoda','lighthouse','palace','aqueduct','ember-gate','portal','falls']
 if (views.length !== chapters.length) throw new Error('Check the film chapter thumbnails')

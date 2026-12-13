@@ -5,14 +5,27 @@ const tracks=[
   ['Endless Green Valleys 2','/music/endless-green-valleys-2.mp3']
 ]
 const overlap=7
+let savedTracks=false
+export function setSavedTracks(saved) {
+  savedTracks=saved
+}
+
 function deck(context,output,[title,url],value){
   const audio=new Audio()
   audio.preload='metadata'
-  audio.src=url
+  const embedded=url.startsWith('data:')
+  if(!embedded)audio.crossOrigin='anonymous'
+  function prepare(){
+    if(!embedded && !savedTracks && navigator.onLine===false) return false
+    if(!audio.src) audio.src=url
+    else if(audio.error) audio.load()
+    return true
+  }
+  prepare()
   const fader=context.createGain()
   fader.gain.value=value
   context.createMediaElementSource(audio).connect(fader).connect(output)
-  return {audio,gain:fader.gain,title}
+  return {audio,gain:fader.gain,title,prepare}
 }
 
 export function soundtrack(context,output,onTitle,volume){
@@ -33,7 +46,8 @@ export function soundtrack(context,output,onTitle,volume){
   })
 
   function play(i){
-    const {audio}=decks[i]
+    const {audio,prepare}=decks[i]
+    if(!prepare()) return
     if(audio.paused)audio.play().catch(()=>{
       // A blocked media element can be retried on the next gesture. Keep
       // the audible deck if the new one cannot start.
@@ -97,6 +111,7 @@ export function flightMusic(context,output,duration){
       if(!audio.paused)audio.pause()
       source.active=false
     }else{
+      if(!source.active&&!source.prepare())return
       if(!source.active||(!audio.seeking&&Math.abs(audio.currentTime-at)>.4&&audio.readyState>=2)){
         audio.currentTime=at
       }

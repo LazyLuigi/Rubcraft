@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {soundtrack,flightMusic} from '../src/soundtrack.js'
+import {soundtrack,flightMusic,setSavedTracks} from '../src/soundtrack.js'
 
 function player(t){
   const decks=[]
@@ -25,6 +25,34 @@ function player(t){
   }
   return {decks,context}
 }
+
+test('Music waits for offline storage or connectivity and retries a failed stream',t=>{
+  const original=Object.getOwnPropertyDescriptor(globalThis,'navigator')
+  const connection={onLine:false}
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:connection})
+  t.after(()=>{
+    setSavedTracks(false)
+    if(original)Object.defineProperty(globalThis,'navigator',original)
+    else delete globalThis.navigator
+  })
+  const {context,decks}=player(t)
+  const music=soundtrack(context,{},()=>{},.45)
+  music.start()
+  assert.ok(decks.every(({audio})=>!audio.src&&audio.paused))
+  setSavedTracks(true)
+  music.start()
+  const {audio}=decks[0]
+  assert.match(audio.src,/valleys\.mp3$/)
+  assert.equal(audio.paused,false)
+  music.pause()
+  setSavedTracks(false)
+  connection.onLine=true
+  audio.error={code:2}
+  audio.load=()=>{audio.error=null}
+  music.start()
+  assert.equal(audio.error,null)
+  assert.equal(audio.paused,false)
+})
 
 test('Both tracks overlap at constant power and keep their positions on mute',t=>{
   const {context,decks}=player(t)

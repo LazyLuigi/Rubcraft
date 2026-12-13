@@ -3,6 +3,7 @@
 <p align="center">
   <strong>A playable voxel landscape built with Three.js r187, WebGPU and TSL.</strong><br>
   <a href="https://lazyluigi.github.io/Rubcraft/"><strong>Explore the world</strong></a> &nbsp;·&nbsp;
+  <a href="https://lazyluigi.github.io/Rubcraft/?install"><strong>Install &amp; play offline</strong></a> &nbsp;·&nbsp;
   <a href="https://lazyluigi.github.io/Rubcraft/?fpv"><strong>Fly in real time</strong></a> &nbsp;·&nbsp;
   <a href="https://lazyluigi.github.io/Rubcraft/film/"><strong>Watch the film</strong></a>
 </p>
@@ -165,6 +166,18 @@ Press **J** to visit 40 landmarks or **B** to open the 50-species Wildlife Guide
 |:---:|:---:|
 | ![An ibex standing on a snowy slope](media/ibex.webp) | ![Swans near the waterfalls](media/swans.webp) |
 
+## Install Rubcraft as a PWA
+
+[Open the installation guide](https://lazyluigi.github.io/Rubcraft/?install) on the device you play on. You can also reach it from **Pause → Offline & FPV**.
+
+1. **Install the app.** On iPhone or iPad, open the link in Safari, tap **Share → Add to Home Screen**, enable **Open as Web App** if offered and tap **Add**. In Chrome or Edge, select **Install Rubcraft** when available. In Safari on Mac, choose **Share → Add to Dock**.
+2. **Open the new icon while connected.** Go to **Pause → Offline & FPV** and wait for **Ready offline**. The world, ambient sounds and interactive FPV tour are now on this device. Choose **Fly tour** to launch the flight.
+3. **Choose your music.** The two tracks stream during online play. Tap **Download** to keep both offline (11.3 MB), or **Remove** to free that space later. The recorded film stays online.
+
+On iPhone, the installed app can have separate storage from Safari. Download the music inside the app and use the same icon to return to your builds. Block edits stay local to that browser or app. Clearing its site data can erase them.
+
+The [service worker](src/service-worker.js) checks each release against the hashes of the built files. It prepares updates in the background without interrupting play. If your browser evicts cached files, reconnect and use **Retry** in the offline panel.
+
 ## Controls
 
 Click the scene to enable audio. For the highest visual fidelity, use a desktop browser with WebGPU and hardware acceleration. [WebGL 2 mode](https://lazyluigi.github.io/Rubcraft/?webgl) is also available.
@@ -203,9 +216,9 @@ npm run dev
 
 | Command | Result |
 |---|---|
-| `npm test` | Tests for terrain, wildlife, camera motion, weather, rendering, touch controls and audio |
-| `npm run build` | A web build in `dist/` and two self-contained files, `Rubcraft.html` and `Rubcraft-FPV.html`, with music embedded |
-| `npm run preview` | Local preview of the production web build |
+| `npm test` | Tests for terrain, wildlife, camera motion, weather, rendering, controls, audio and offline playback |
+| `npm run build` | An installable web build in `dist/` and two self-contained files, `Rubcraft.html` and `Rubcraft-FPV.html`, with music embedded |
+| `npm run preview` | Preview the production PWA on localhost. Use HTTPS when testing from a phone |
 | `node scripts/flight-profile.mjs` | Rebuilds the flight chart from the simulation |
 
 The [Vite plugin](vite.config.js) skips unused simplification passes in Three.js r187. It checks the source pattern at build time. Review that check and the [meshlet tests](test/voxel-pipeline.test.js) before upgrading Three.js.

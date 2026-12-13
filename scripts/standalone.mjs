@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 
 const load = name => readFile(resolve('dist',name), 'utf8')
 let html = await load('index.html')
+// A portable HTML file must never install a worker on its host.
+html = html.replace(/<link rel="manifest"[^>]*>/, '')
 const script = html.match(/<script [^>]*src="\/([^"]+)"><\/script>/)
 const css = html.match(/<link rel="stylesheet" [^>]*href="\/([^"]+)">/)
 if(!script || !css) throw Error('Format de sortie Vite inattendu')

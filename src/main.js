@@ -17,9 +17,13 @@ import {createPlayer} from "./player.js"
 import {createHand} from './hand.js'
 import './style.css'
 import './touch.css'
+import './offline.css'
+import {offline} from './offline.js'
 import './color-settings.css'
 import {director} from './director.js'
 import {flightAt} from './flight.js'
+
+const showLaunchTip = import.meta.env.PROD ? offline() : null
 
 async function start(){
   const canvas=document.getElementById('valley')
@@ -128,6 +132,7 @@ async function start(){
     frame++
     if(frame===2){
       document.getElementById('boot').remove()
+      if (!fpv) showLaunchTip?.()
       console.log('Rubcraft ready',renderer.backend.isWebGPUBackend?'WebGPU · MeshletDrawingPipeline':'WebGL2','r'+T.REVISION)
     }
   })
