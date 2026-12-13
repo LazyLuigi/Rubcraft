@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 120" role="img" aria-labelledby="name">
+  <title id="name">Rubcraft</title>
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fffcef"/><stop offset=".47" stop-color="#ffecbd"/>
+      <stop offset=".47" stop-color="#ffdb91"/><stop offset="1" stop-color="#ffae58"/>
+    </linearGradient>
+    <path id="r" fill-rule="evenodd" d="M0 70V0H50V10H60V40H50V50H60V70H40V50H20V70ZM20 16V33H40V16Z"/>
+    <g id="type">
+      <use href="#r"/>
+      <path d="M70 0H90V53H110V0H130V60H120V70H80V60H70Z"/>
+      <path fill-rule="evenodd" d="M140 0H190V10H200V30H190V40H200V60H190V70H140ZM160 14V27H180V14ZM160 42V56H180V42Z"/>
+      <path d="M220 0H270V20H258V16H230V54H258V50H270V70H220V60H210V10H220Z"/>
+      <use href="#r" x="280"/>
+      <path fill-rule="evenodd" d="M350 70V10H360V0H400V10H410V70H390V51H370V70ZM370 16V34H390V16Z"/>
+      <path d="M420 0H480V17H440V29H471V46H440V70H420Z"/>
+      <path d="M490 0H550V18H530V70H510V18H490Z"/>
+    </g>
+    <g id="bloom">
+      <path fill="#71394c" d="M8 0H24V8H32V24H24V32H8V24H0V8H8Z"/>
+      <path fill="#f88588" d="M11 3H21V11H29V20H21V28H11V20H3V11H11Z"/>
+      <path fill="#ffdbcc" d="M11 3H21V8H11ZM3 11H10V16H3ZM22 11H29V16H22Z"/>
+      <path fill="#ffdf78" d="M12 12H20V20H12Z"/>
+    </g>
+  </defs>
+  <g transform="translate(36 17)" stroke-linejoin="round">
+    <use href="#type" y="12" stroke="#1b2633" stroke-width="13" fill="#1b2633"/>
+    <use href="#type" stroke="#1b2633" stroke-width="13" fill="#1b2633"/>
+    <use href="#type" y="8" stroke="#733f32" stroke-width="5" fill="#9e5537"/>
+    <use href="#type" y="4" fill="#df7540"/>
+    <use href="#type" stroke="#fff4d8" stroke-width="2" fill="url(#sun)"/>
+  </g>
+  <use href="#bloom" x="3" y="66"/>
+  <use href="#bloom" x="575" y="5"/>
+  <path fill="#ffaeac" d="M14 37h10v10H14zm581 24h9v9h-9zm12-23h12v12h-12z"/>
+</svg>

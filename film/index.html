@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b181e">
+  <title>Rubcraft · The Valley Flight</title>
+  <meta name="description" content="A 4.28 km FPV flight over the procedural landscape of Rubcraft, in one continuous shot.">
+  <meta property="og:image" content="https://lazyluigi.github.io/Rubcraft/film/cover.jpg">
+  <link rel="icon" href="../blossom.svg">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#fffbf0;background:#0a171e;font:16px/1.5 system-ui,sans-serif}
+    main{width:min(95%,1140px,151vh);margin:auto;padding:18px 0 42px}
+    a{color:inherit;text-decoration:none}
+    a:hover,button:hover{color:#ffcb88}
+    a:focus-visible,button:focus-visible{outline:3px solid #ffcb88;outline-offset:3px}
+    header,nav,footer,.title{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    header{margin-bottom:18px}
+    header img{width:162px;display:block}
+    nav,footer{font-size:.875rem;font-weight:600}
+    nav a:last-child{padding:7px 14px;border:1px solid #52646c;border-radius:6px;color:#ffda99}
+    video{width:100%;aspect-ratio:16/9;display:block;background:black;border-radius:8px;box-shadow:0 12px 44px #0005}
+    .title{margin:22px 0 14px;flex-wrap:wrap;gap:3px}
+    h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.04em;margin:0}
+    p{margin:0;color:#b1c9cc;font-size:.95rem}
+    section{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    button{display:flex;position:relative;align-items:end;justify-content:space-between;text-align:left;overflow:hidden;padding:0 12px 10px;
+      border:0;border-radius:5px;cursor:pointer;background:#142832;color:#fff;aspect-ratio:2.55;isolation:isolate;gap:5px;font:650 .9rem/1.26 system-ui,sans-serif}
+    button img,button::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+    button::after{content:"";z-index:-1;background:linear-gradient(transparent 25%,#07172150 45%,#03141af5)}
+    button[aria-current]{box-shadow:0 0 0 2px #ffc87e;color:#ffe7b5}
+    time{font:600 .8rem/1.3 ui-monospace,monospace}
+    footer{margin-top:24px;color:#b1c9cc;flex-wrap:wrap;font-size:.82rem;gap:10px}
+    footer a{color:#fff2d6}
+    @media(max-width:850px){section{grid-template-columns:repeat(2,1fr)}main{width:94%}button{aspect-ratio:2.2}}
+    @media(max-width:570px){header img{width:111px}nav{gap:10px;font-size:.78rem}nav a:last-child{padding:5px 8px}button{font-size:.8rem;padding:0 8px 7px}time{font-size:.71rem}p{font-size:.84rem}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../" aria-label="Rubcraft home"><img src="rubcraft.svg" alt="Rubcraft"></a>
+      <nav><a href="../?fpv">Real-time tour</a><a href="../">Play Rubcraft ↗</a></nav>
+    </header>
+    <video src="valley.mp4" poster="valley.webp" aria-label="FPV tour of Rubcraft with music and environmental sounds" controls playsinline preload="metadata"></video>
+    <div class="title">
+      <h1>The Valley Flight</h1>
+      <p>4.28 km &nbsp;·&nbsp; One continuous shot &nbsp;·&nbsp; 2:20</p>
+    </div>
+    <section aria-label="Jump to a chapter"></section>
+    <footer>
+      <span>Music &nbsp;·&nbsp; Endless Green Valleys 2</span>
+      <a href="https://github.com/LazyLuigi/Rubcraft/releases/download/film-v1/Rubcraft-Flight-720p60.mp4">Download MP4 · 720p60 ↓</a>
+      <a href="https://github.com/LazyLuigi/Rubcraft">Source code ↗</a>
+    </footer>
+  </main>
+  <script type="module">
+    import chapters from './chapters.js'
+    const player = document.querySelector('video')
+    const grid = document.querySelector('section')
+    function showActiveChapter() {
+      const current = chapters.findLastIndex(c => c.start <= player.currentTime)
+      Array.from(grid.children).forEach((item, index) => {
+        if (index === current) item.setAttribute('aria-current','true')
+        else item.removeAttribute('aria-current')
+      })
+    }
+    function seek(seconds) {
+      player.currentTime = seconds
+      player.play().catch(() => { /* Keep native controls available if autoplay is blocked. */ })
+    }
+    for (const {start, name, image} of chapters) {
+      const button = document.createElement('button')
+      const thumbnail = new Image()
+      thumbnail.src = image
+      thumbnail.alt = ''
+      const time = document.createElement('time')
+      const sec = Math.floor(start)
+      time.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')
+      button.append(thumbnail, name, time)
+      button.onclick = () => seek(start)
+      grid.append(button)
+    }
+    player.addEventListener('timeupdate', showActiveChapter)
+    showActiveChapter()
+    const offset = Number(new URLSearchParams(location.search).get('t'))
+    if (offset > 0 && offset < 140) seek(offset)
+  </script>
+</body>
+</html>

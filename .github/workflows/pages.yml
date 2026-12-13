@@ -1,0 +1,52 @@
+name: Test and publish Rubcraft
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/pages.mjs
+      - name: Fetch and verify the film for the site
+        if: github.event_name != 'pull_request' && github.repository == 'LazyLuigi/Rubcraft'
+        run: |
+          curl -fLsS --retry 3 'https://github.com/LazyLuigi/Rubcraft/releases/download/film-v1/Rubcraft-Flight-720p60.mp4' -o dist/pages/film/valley.mp4
+          echo '779ad555edbf30b131e08da14b0014a670e76838af8eed80286a00ab57589f52  dist/pages/film/valley.mp4' | sha256sum --check
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.repository == 'LazyLuigi/Rubcraft'
+        with:
+          path: dist/pages
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'LazyLuigi/Rubcraft'
+    runs-on: ubuntu-latest
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
