@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+    <meta name="theme-color" content="#153348">
+    <link rel="icon" href="/blossom.svg" type="image/svg+xml">
+    <title>Rubcraft · Cherry Blossom Valley</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Rubcraft, Cherry Blossom Valley">
+      <canvas id="valley" tabindex="0" aria-label="First-person view. Click to explore."></canvas>
+      <button id="help" aria-label="Pause and Controls" title="Pause and Controls (P)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7"><path d="M8 5v14m8-14v14"/></svg>
+      </button>
+      <aside id="compass" aria-label="Compass" hidden>
+        <svg viewBox="-35 -35 70 70" role="img" aria-label="The diamond points toward the watermill.">
+          <circle r="30" fill="#141b1c" stroke="#f3cb88"/>
+          <g id="rose">
+            <circle r="27" stroke="#c7ac75" stroke-width="3" stroke-dasharray=".8 6.27" fill="none"/>
+            <g transform="translate(0,-19)"><text fill="#ffae83">N</text></g>
+            <g transform="translate(19,0)"><text>E</text></g>
+            <g transform="translate(0,19)"><text>S</text></g>
+            <g transform="translate(-19,0)"><text>W</text></g>
+          </g>
+          <path d="M0 -11 L7 8 L0 4 L-7 8 Z" fill="#fff6d2"/>
+          <path d="M0 -11 L7 8 L0 4 Z" fill="#bb9767"/>
+          <path id="mill-bearing" d="M0 -35 L5 -30 L0 -25 L-5 -30 Z" stroke="#55371d" fill="#ffc455"/>
+        </svg>
+        <div>
+          <strong id="region"></strong>
+          <div id="coordinates"></div>
+          <div id="landmark">Watermill <span id="mill-distance"></span></div>
+        </div>
+      </aside>
+      <div id="status" role="status" hidden></div>
+      <div id="touch">
+        <div id="stick" aria-label="Move"><span></span></div>
+        <div id="actions">
+          <button id="jump" aria-label="Jump or fly up">↑</button>
+          <button id="lower" aria-label="Fly down">↓</button>
+          <button id="mine" aria-label="Break a block">−</button>
+          <button id="place" aria-label="Place a block">+</button>
+        </div>
+      </div>
+      <section id="pause" aria-label="Pause" hidden>
+        <div class="panel">
+          <img src="/blossom.svg" width="38" height="38" alt="">
+          <h1>Cherry Blossom Valley</h1>
+          <p>Rubcraft <span>✦</span> <span id="device"></span></p>
+          <button id="resume">Resume</button>
+          <div class="settings">
+            <button id="fly">Fly</button>
+            <button id="swift">Fast Flight</button>
+            <button id="sound">Sound On</button>
+            <button id="guide" aria-pressed="false" aria-controls="compass">Compass</button>
+            <button id="open-book">Travel Journal · J</button>
+            <button id="open-wild">Wildlife Guide · B</button>
+            <button id="spawn">Return to Spawn</button>
+            <button id="open-color" aria-controls="color-settings" aria-expanded="false">
+              <span class="look-swatch" aria-hidden="true"></span>Color Grading
+            </button>
+            <div class="music-controls" role="group" aria-label="Soundtrack">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6 4l12-3v13h-2V6L8 8v8H6z"/>
+                <ellipse cx="4.5" cy="16" rx="3.5" ry="2.7"/>
+                <ellipse cx="14.5" cy="14" rx="3.5" ry="2.7"/>
+              </svg>
+              <span id="music-title" aria-live="polite">Endless Green Valleys</span>
+              <input id="music-volume" type="range" min="0" max="100" step="1" value="45" aria-label="Music volume" title="Music volume">
+              <button id="music-next" type="button" aria-label="Next track" title="Next track">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M3 3l10 7L3 17zm11 0h3v14h-3z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <dl>
+            <dt>Move</dt><dd>WASD or ZQSD</dd>
+            <dt>Look around</dt><dd>Mouse or arrow keys</dd>
+            <dt>Jump and sprint</dt><dd>Space · Shift</dd>
+            <dt>Fly</dt><dd>F · Space ↑ · Ctrl ↓</dd>
+            <dt>Fast Flight</dt><dd>V</dd>
+            <dt>Break and place blocks</dt><dd>Left click · Right click</dd>
+            <dt>Select a block</dt><dd>1–7 · Mouse wheel</dd>
+            <dt>Compass and coordinates</dt><dd>G</dd>
+            <dt>Return to Spawn</dt><dd>R</dd>
+            <dt>Hide interface</dt><dd>H</dd>
+            <dt>Pause and Controls</dt><dd>P · Esc</dd>
+          </dl>
+          <div class="mobile-guide">Move with the joystick and swipe to look around. Tap + to place a block or − to break one.</div>
+        </div>
+        <section id="color-settings" aria-labelledby="color-title" hidden>
+          <header>
+            <h2 id="color-title"><span class="look-swatch" aria-hidden="true"></span>Color Grading</h2>
+            <button id="color-reset" type="button" title="Restore automatic color at 100%">Reset</button>
+            <button id="color-done" type="button">Done</button>
+          </header>
+          <div class="look-controls">
+            <select id="color-profile" aria-label="Color profile">
+              <option value="auto">Auto · By region</option>
+              <option value="dunes">Golden Dunes</option>
+              <option value="marsh">Misty Marshes</option>
+              <option value="alpine">Frostbound Peaks</option>
+              <option value="ember">Scorched Lands</option>
+              <option value="canyon">Ocher Canyons</option>
+              <option value="custom" hidden disabled>Custom LUT</option>
+            </select>
+            <div class="look-level">
+              <label for="color-strength">Strength</label>
+              <output id="color-percent" for="color-strength">100%</output>
+              <input id="color-strength" type="range" min="0" max="150" value="100" step="1" title="Set to 0% for the original colors">
+            </div>
+            <button id="color-import" type="button" title="Load a local 3D LUT from this device">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 11v6h14v-6"/></svg>
+              Import .cube
+            </button>
+            <input id="color-file" type="file" accept=".cube" hidden>
+          </div>
+          <div id="color-message" role="status"></div>
+        </section>
+      </section>
+      <section id="journal" role="dialog" aria-modal="true" aria-labelledby="book-title" hidden>
+        <div class="book">
+          <header>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="32" cy="32" r="26" stroke-width="1.5"/>
+              <circle cx="32" cy="32" r="22.5" stroke-dasharray="1 4"/>
+              <path d="M32 1 38 26 63 32 38 38 32 63 26 38 1 32 26 26Z" fill="#192b30"/>
+              <path d="M32 1 32 32 38 26ZM63 32 32 32 38 38ZM32 63 32 32 26 38ZM1 32 32 32 26 26Z" fill="currentColor"/>
+              <circle cx="32" cy="32" r="4" fill="#f3cb88"/>
+            </svg>
+            <svg class="paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M22 49 Q12 46 20 37 L25 31 Q32 24 39 31 L45 38 Q52 49 40 49 Q32 45 22 49Z"/>
+              <ellipse cx="16" cy="27" rx="4" ry="6" transform="rotate(-25 16 27)"/>
+              <ellipse cx="26" cy="19" rx="4.3" ry="6.5"/><ellipse cx="38" cy="19" rx="4.3" ry="6.5"/>
+              <ellipse cx="48" cy="27" rx="4" ry="6" transform="rotate(25 48 27)"/>
+            </svg>
+            <div><small>Rubcraft · 40 destinations</small><h2 id="book-title" tabindex="-1">Travel Journal</h2></div>
+            <button class="leave-book" aria-label="Close travel journal">×</button>
+          </header>
+          <nav aria-label="Regions to explore"></nav>
+          <div class="places"></div>
+          <footer>Choose a destination to explore from the air. Return to the watermill from the pause menu.</footer>
+        </div>
+      </section>
+      <div id="boot"><b>Rubcraft</b><div>Cherry Blossom Valley</div><i></i></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

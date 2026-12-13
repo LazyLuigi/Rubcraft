@@ -1,0 +1,24 @@
+# Dependencies, generated builds and local test output
+node_modules/
+dist/
+coverage/
+logs/
+*.log
+.DS_Store
+/Rubcraft*.html
+
+# Local renders and capture sessions
+/*.mp4
+/*.mov
+/*.webm
+/Apercu-Rubcraft.png
+/apercus/
+/captures/
+
+# Local deployment state and credentials
+.poc.failover*
+.env
+.env.*
+!.env.example
+*.pem
+*.key

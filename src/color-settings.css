@@ -1,0 +1,98 @@
+#pause #spawn { grid-column:auto }
+#pause #open-color {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+}
+.look-swatch {
+  display:inline-block;
+  flex:none;
+  width:1.28em;
+  height:1em;
+  border-radius:3px;
+  transform:skewX(-12deg);
+  background:linear-gradient(to right,#71c8be 31%,transparent 31% 35%,#ffd383 35% 65%,transparent 65% 69%,#ec957d 69%);
+}
+
+/* The world stays in focus while the camera and game controls stay paused. */
+#pause.color-preview {
+  background:none;
+  backdrop-filter:none;
+  place-items:end center;
+  padding:12px 12px max(16px,env(safe-area-inset-bottom));
+}
+#color-settings {
+  width:min(580px,100%);
+  min-width:0;
+  padding:14px 19px 18px;
+  background:linear-gradient(108deg,#192424fa,#192124f5);
+  border:1px solid #d5ab73;
+  outline:1px solid #ab8f6355;
+  outline-offset:-6px;
+  border-radius:12px;
+  box-shadow:0 6px 36px #07151277;
+  font-size:13px;
+  color-scheme:dark;
+}
+#color-settings header, #color-title, #color-import { display:flex; align-items:center; gap:8px }
+#color-title { margin:0 auto 0 0; font:normal 21px/1.1 Georgia,serif }
+#color-title .look-swatch { font-size:15px }
+#color-settings :is(button,select) {
+  background:#ffffff0b;
+  border:1px solid #d6bd8b69;
+  font:600 13px/1.2 system-ui,sans-serif;
+  color:inherit;
+  cursor:pointer;
+  padding:8px 12px;
+  border-radius:5px;
+  min-height:36px;
+}
+#color-settings :is(button,select):hover { background:#ffffff1a; border-color:#efc993 }
+#color-settings :focus-visible { outline:2px solid #ffdf9a; outline-offset:2px }
+#color-settings #color-done { background:#ffdf9a; border-color:#ffedc5; color:#40270f; padding-inline:19px }
+#color-settings #color-done:hover { background:#ffefb9 }
+#color-settings #color-reset { border-color:transparent; color:#efc993 }
+#color-settings #color-profile { min-width:0; width:100%; text-overflow:ellipsis }
+#color-profile option { color:#fff4d8; background:#1a2224 }
+.look-controls {
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(155px,1fr) 1.24fr auto;
+  gap:18px;
+  margin-top:12px;
+}
+.look-level {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  font-size:12px;
+  min-width:0;
+}
+#color-percent { color:#ffda90; font-weight:650; font-variant-numeric:tabular-nums }
+#color-strength {
+  grid-column:1 / -1;
+  width:100%;
+  min-width:0;
+  height:24px;
+  margin:2px 0 -3px;
+  accent-color:#ffda90;
+  cursor:pointer;
+  touch-action:pan-y;
+}
+#color-import { justify-content:center; white-space:nowrap }
+#color-message:not(:empty) { margin-top:12px; color:#ffb99b; font-size:12px; overflow-wrap:anywhere }
+@media (max-width:570px) {
+  #color-settings { padding:13px 15px 16px }
+  #color-title { font-size:18px }
+  #color-settings :is(button,select) { font-size:12px; min-height:39px; padding-inline:9px }
+  #color-settings #color-done { padding-inline:13px }
+  .look-controls { grid-template-columns:minmax(0,1fr) auto; gap:12px 9px }
+  .look-level { grid-column:1 / -1; grid-row:2 }
+  #color-strength { height:31px }
+}
+@media (max-width:359px) {
+  #color-title .look-swatch, #color-import svg { display:none }
+  #color-settings header { gap:4px }
+  #color-title { font-size:17px }
+}
