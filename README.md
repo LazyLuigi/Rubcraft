@@ -170,6 +170,8 @@ Press **J** to visit 40 landmarks or **B** to open the 50-species Wildlife Guide
 
 [Open the installation guide](https://lazyluigi.github.io/Rubcraft/?install) on the device you play on. You can also reach it from **Pause → Offline & FPV**.
 
+On phones and tablets, launch Rubcraft from its icon and hold the device sideways. The installed game and FPV tour stay in landscape even with portrait lock enabled. Browser tabs still follow the window orientation.
+
 1. **Install the app.** On iPhone or iPad, open the link in Safari, tap **Share → Add to Home Screen**, enable **Open as Web App** if offered and tap **Add**. In Chrome or Edge, select **Install Rubcraft** when available. In Safari on Mac, choose **Share → Add to Dock**.
 2. **Open the new icon while connected.** Go to **Pause → Offline & FPV** and wait for **Ready offline**. The world, ambient sounds and interactive FPV tour are now on this device. Choose **Fly tour** to launch the flight.
 3. **Choose your music.** The two tracks stream during online play. Tap **Download** to keep both offline (11.3 MB), or **Remove** to free that space later. The recorded film stays online.

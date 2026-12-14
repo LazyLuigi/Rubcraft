@@ -9,7 +9,7 @@ test('Rubcraft launches at its own project path on both root and subdirectory ho
   assert.equal(manifest.name, 'Rubcraft')
   assert.equal(manifest.short_name, 'Rubcraft')
   assert.equal(manifest.display, 'standalone')
-  assert.equal(manifest.orientation, 'any')
+  assert.equal(manifest.orientation, 'landscape')
   for (const root of ['https://example.org/', 'https://example.org/Rubcraft/']) {
     const url = new URL('manifest.webmanifest', root)
     const start = new URL(manifest.start_url, url)

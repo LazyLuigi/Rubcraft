@@ -1,7 +1,11 @@
 .theater,.theater #game{background:#070a0c}
 .theater #game>:not(#valley,#boot,.flight-deck){display:none}
 .theater #valley{position:absolute;inset:0;margin:auto;cursor:inherit}
-.flight-deck{position:absolute;left:0;right:0;bottom:0;z-index:5;display:grid;gap:14px;padding:62px 4.5vw max(23px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#070f1761 18%,#050c12dc 68%,#05090cf5 100%);transition:opacity .32s;color:#fff4db;user-select:none;pointer-events:none}
+.flight-deck{position:absolute;left:0;right:0;bottom:0;z-index:5;display:grid;gap:14px;--gutter:4.5vw;--base:max(23px,env(safe-area-inset-bottom));padding-top:62px;background:linear-gradient(transparent,#070f1761 18%,#050c12dc 68%,#05090cf5 100%);transition:opacity .32s;color:#fff4db;user-select:none;pointer-events:none}
+.flight-deck {
+  padding-inline: max(var(--gutter), var(--pwa-left, 0px)) max(var(--gutter), var(--pwa-right, 0px));
+  padding-bottom: max(var(--base), var(--pwa-bottom, 0px));
+}
 .flight-deck.quiet{opacity:0}
 .flight-deck :is(button,input,nav){pointer-events:auto}
 .flight-deck.quiet :is(button,input,nav){pointer-events:none}
@@ -27,5 +31,5 @@
 .fly-chapters button{font-size:clamp(11px,.96vw,14px);padding:7px 4px;color:#dfdfdd}
 .fly-chapters small{font-size:10px;opacity:.63;font-variant-numeric:tabular-nums}
 .fly-chapters button[aria-current=true],.fly-chapters button[aria-current=true] small{opacity:1;color:#ffdc95}
-@media(max-width:850px){.flight-deck{gap:8px;padding:45px 3vw 13px}.fly-line{gap:6px;font-size:11px}.flight-deck .fly-run{width:34px;height:34px}.fly-effect span{display:none}.flight-deck button{padding:5px}}
+@media(max-width:850px){.flight-deck{gap:8px;--gutter:3vw;--base:13px;padding-top:45px}.fly-line{gap:6px;font-size:11px}.flight-deck .fly-run{width:34px;height:34px}.fly-effect span{display:none}.flight-deck button{padding:5px}}
 @media(max-aspect-ratio:1/1){.flight-deck{bottom:4%;gap:16px;background:none}.fly-line{gap:4px}.fly-chapters{gap:12px}}

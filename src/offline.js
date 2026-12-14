@@ -9,7 +9,8 @@ function installGuide() {
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
   let prompt, installed = false
   function render() {
-    guide.hidden = installed || standalone.matches || navigator.standalone === true
+    guide.hidden = installed || standalone.matches || navigator.standalone === true ||
+      window.frameElement?.id === 'rubcraft-view'
     byId('offline-title').textContent = guide.hidden ? 'Play offline' : 'Install & play offline'
     install.hidden = !prompt
     if (prompt) help.textContent = 'Select Install Rubcraft below and confirm.'

@@ -19,13 +19,14 @@ import './style.css'
 import './touch.css'
 import './offline.css'
 import {offline} from './offline.js'
+import {mountLandscape} from './landscape.js'
 import './color-settings.css'
 import {director} from './director.js'
 import {flightAt} from './flight.js'
 
-const showLaunchTip = import.meta.env.PROD ? offline() : null
-
 async function start(){
+  if (import.meta.env.PROD && mountLandscape()) return
+  const showLaunchTip = import.meta.env.PROD ? offline() : null
   const canvas=document.getElementById('valley')
   const params=new URLSearchParams(location.search)
   const fpv=params.has('fpv')||document.body.hasAttribute('data-flight')&&!params.has('play')
